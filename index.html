@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieStar</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+}
+
+/* BACKGROUND VIDEO */
+
+#bgVideo{
+position:fixed;
+top:0;
+left:0;
+min-width:100%;
+min-height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+background:black;
+}
+
+.logo{
+color:#e50914;
+font-size:26px;
+font-weight:bold;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.search{
+padding:12px;
+width:260px;
+font-size:16px;
+border:none;
+border-radius:6px;
+}
+
+/* PROFILE */
+
+.profile{
+position:relative;
+}
+
+.avatar{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:40px;
+background:#111;
+border-radius:6px;
+padding:10px;
+}
+
+.dropdown button{
+display:block;
+width:120px;
+margin:5px 0;
+padding:8px;
+background:#16cd9f;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+/* BUTTONS */
+
+.lang{
+text-align:center;
+margin:20px;
+}
+
+.lang button{
+padding:12px 25px;
+margin:8px;
+font-size:18px;
+background:#e50914;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:6px;
+}
+
+/* MOVIES */
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.movie{
+text-align:center;
+}
+
+.movie img{
+width:100%;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.movie img:hover{
+transform:scale(1.08);
+}
+
+/* FAVORITES */
+
+.fav{
+font-size:20px;
+cursor:pointer;
+}
+
+.fav.active{
+color:red;
+}
+
+/* LOGIN */
+
+.login{
+display:flex;
+flex-direction:column;
+gap:10px;
+max-width:300px;
+margin:40px auto;
+}
+
+.login input{
+padding:10px;
+}
+
+.btn{
+background:#e50914;
+border:none;
+padding:8px 14px;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+
+<video autoplay muted loop id="bgVideo">
+<source src="./Untitled ‑ Made with FlexClip.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<nav>
+
+<div class="logo">MovieStar</div>
+
+<div class="right">
+
+<input class="search" id="search" placeholder="Search movie">
+
+<div class="profile">
+
+<img class="avatar" src="https://i.pravatar.cc/40" onclick="toggleProfile()">
+
+<div class="dropdown" id="profileMenu">
+<button onclick="showHome()">Home</button>
+<button onclick="showFavorites()">Favorites</button>
+<button onclick="showLogin()">Login</button>
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="lang">
+
+<button onclick="showHome()">Home</button>
+<button onclick="showTelugu()">Telugu</button>
+<button onclick="showEnglish()">English</button>
+<button onclick="showHindi()">Hindi</button>
+<button onclick="showFavorites()">Favorites ❤️</button>
+
+</div>
+
+<div id="app"></div>
+
+<script>
+
+/* PROFILE MENU */
+
+function toggleProfile(){
+
+let menu=document.getElementById("profileMenu")
+
+menu.style.display=menu.style.display==="block"?"none":"block"
+
+}
+
+/* LOGIN */
+
+function showLogin(){
+
+document.getElementById("app").innerHTML=`
+
+<div class="login">
+
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button class="btn">Login</button>
+<button class="btn">Signup</button>
+
+</div>
+
+`
+
+}
+
+/* MOVIES */
+
+const telugu= [
+{title:"Ghost Telugu",img:"https://i.ytimg.com/vi/K3o5MN2d9EQ/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBew7KSl4d40ocMDPkt2s0k1ql_vw"},
+{title:"Ghost Mansion",img:"https://m.media-amazon.com/images/I/71niXI3lxlL.jpg"},
+{title:"Haunted Temple",img:"https://i.ytimg.com/vi/NW03LRreinU/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDcSI09bPZ5kEhoD65QpwCokQu_QQ"},
+{title:"Lucky Bhaskar",img:"https://www.youtube.com/watch?v=thcuCL1wwhY&list=PPSV"} 
+]
+
+const english=[
+{title:"Ghost Rider",img:"https://m.media-amazon.com/images/I/81ExhpBEbHL.jpg"},
+{title:"The Ghost",img:"https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg"},
+{title:"Haunted Night",img:"https://upload.wikimedia.org/wikipedia/en/5/5f/Baahubali_The_Beginning_poster.jpg"}
+]
+
+const hindi=[
+{title:"Bhoot",img:"https://upload.wikimedia.org/wikipedia/en/c/c3/Pathaan_film_poster.jpg"},
+{title:"Raaz",img:"https://upload.wikimedia.org/wikipedia/en/3/39/Jawan_film_poster.jpg"},
+{title:"Ghost House",img:"https://m.media-amazon.com/images/I/71niXI3lxlL.jpg"}
+]
+
+let favorites=[]
+
+function allMovies(){
+return [...telugu,...english,...hindi]
+}
+
+/* SHOW MOVIES */
+
+function showMovies(list){
+
+let html="<div class='movies'>"
+
+list.forEach((m,i)=>{
+
+html+=`
+
+<div class="movie">
+
+<img src="${m.img}">
+
+<p>${m.title}</p>
+
+<div class="fav" onclick="addFav(${i})">❤️</div>
+
+</div>
+
+`
+
+})
+
+html+="</div>"
+
+document.getElementById("app").innerHTML=html
+
+}
+
+function showHome(){showMovies(allMovies())}
+function showTelugu(){showMovies(telugu)}
+function showEnglish(){showMovies(english)}
+function showHindi(){showMovies(hindi)}
+
+/* FAVORITES */
+
+function addFav(i){
+
+favorites.push(allMovies()[i])
+
+alert("Added to favorites")
+
+}
+
+function showFavorites(){
+
+showMovies(favorites)
+
+}
+
+/* SEARCH */
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let input=this.value.toLowerCase()
+
+let cards=document.querySelectorAll(".movie")
+
+cards.forEach(c=>{
+
+let t=c.innerText.toLowerCase()
+
+c.style.display=t.includes(input)?"block":"none"
+
+})
+
+})
+
+showHome()
+
+</script>
+
+</body>
+</html>
+
